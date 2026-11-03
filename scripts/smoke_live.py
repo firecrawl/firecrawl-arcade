@@ -107,7 +107,13 @@ async def main() -> int:
     issues = await research.search_github_issues(
         ctx, query="firecrawl rate limit", k=2
     )
-    results.append(("SearchGithubIssues", f"count={issues.get('result_count')}"))
+    results.append(
+        (
+            "SearchGithubIssues",
+            f"count={issues.get('result_count')} "
+            f"excerpt={any(i.get('body_excerpt') for i in issues.get('issues') or [])}",
+        )
+    )
 
     for name, detail in results:
         print(f"{name}: {detail}")

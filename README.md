@@ -19,7 +19,7 @@ Built on [`arcade-mcp-server`](https://pypi.org/project/arcade-mcp-server/). It 
 | `Firecrawl.GetExtractStatus` | Poll an extraction job. |
 | `Firecrawl.SearchDeveloperDocs` | Search the developer documentation index. |
 | `Firecrawl.SearchResearchPapers` | Search the research paper index, with inspect metadata folded in. |
-| `Firecrawl.SearchGithubIssues` | Search GitHub issues. |
+| `Firecrawl.SearchGithubIssues` | Search GitHub issues in the Developer Index. |
 
 All tools require a `FIRECRAWL_API_KEY`, injected as a server-side secret. It is never exposed to the LLM or the MCP client.
 

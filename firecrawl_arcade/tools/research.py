@@ -185,7 +185,7 @@ async def search_github_issues(
         f"Max issues to return (min {MIN_LIMIT}, max {MAX_RESEARCH_K})",
     ] = DEFAULT_RESEARCH_K,
 ) -> Annotated[SearchGithubIssuesOutput, "Matching GitHub issues"]:
-    """Search GitHub issues via Firecrawl's research/GitHub index.
+    """Search GitHub issues via Firecrawl's Developer Index.
 
     Prefer SearchDeveloperDocs for broader docs/README/PR hits.
     """
@@ -199,7 +199,7 @@ async def search_github_issues(
 
     client = get_firecrawl_client(context)
     k = clamp(k, MIN_LIMIT, MAX_RESEARCH_K)
-    raw = await client.search_github(query, k=k)
-    issues_raw = _as_list(raw, "issues", "results", "data")
-    issues = [shape_github_issue(item) for item in issues_raw]
+    response = await client.developer_search(query, k=k, types=["issue"])
+    raw_results = getattr(response, "results", None) or []
+    issues = [shape_github_issue(item) for item in raw_results]
     return SearchGithubIssuesOutput(query=query, issues=issues, result_count=len(issues))

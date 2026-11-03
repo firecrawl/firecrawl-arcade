@@ -35,7 +35,6 @@ class SitemapMode(str, Enum):
 class SearchCategory(str, Enum):
     """Web search category filters (not the research paper index)."""
 
-    GITHUB = "github"
     RESEARCH = "research"
     PDF = "pdf"
     DEVELOPER = "developer"

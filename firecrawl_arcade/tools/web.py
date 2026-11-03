@@ -126,7 +126,7 @@ async def search(
     ] = None,
     categories: Annotated[
         Optional[list[SearchCategory]],
-        "Optional category filters: github, research (academic sites), pdf, developer.",
+        "Optional category filters: research (academic sites), pdf, developer (use on its own).",
     ] = None,
     scrape_content: Annotated[
         bool,

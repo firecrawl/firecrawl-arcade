@@ -158,5 +158,9 @@ def shape_github_issue(item: Any) -> GithubIssueItem:
         repo=getattr(item, "repo", None),
         state=getattr(item, "state", None),
         number=getattr(item, "number", None),
-        body_excerpt=truncate(getattr(item, "body", None), MAX_DESCRIPTION_CHARS),
+        body_excerpt=truncate(
+            " ".join(getattr(p, "text", "") for p in getattr(item, "passages", None) or [])
+            or getattr(item, "body", None),
+            MAX_DESCRIPTION_CHARS,
+        ),
     )
