@@ -1,6 +1,6 @@
 # Firecrawl Arcade Toolkit
 
-An [Arcade](https://arcade.dev) MCP server that exposes [Firecrawl](https://www.firecrawl.dev) web scraping, search, crawling, and structured extraction as tools for any MCP-compatible client, on Firecrawl API v2.
+An [Arcade](https://arcade.dev) MCP server that exposes [Firecrawl](https://www.firecrawl.dev) search, scraping, crawling and mapping as tools for any MCP-compatible client, on Firecrawl API v2.
 
 Built on [`arcade-mcp-server`](https://pypi.org/project/arcade-mcp-server/). It ships twelve intent-shaped tools with an eval suite that separates the commonly confused scrape / search / map / crawl / extract decision. The six tool names from the earlier `arcade-firecrawl` toolkit are preserved so existing callers keep working.
 
